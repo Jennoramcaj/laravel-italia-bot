@@ -7,6 +7,7 @@ return [
         'cannot_ban_an_admin' => '❌ Cannot ban an admin.',
     ],
     'messages' => [
+        'admin_mention' => '🚨 Report for the admins: :admins',
         'chat_id' => 'Chat ID is :chat_id',
         'user_has_been_banned' => '🔨User :user has left us. They will always remain in our hearts. 🪽',
         'welcome' => 'Hello :user, welcome to *:group*',

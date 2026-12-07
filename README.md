@@ -24,6 +24,7 @@ Il bot è costruito utilizzando tecnologie moderne e robuste:
 
 - [x] Benvenuto automatico per i nuovi utenti.
 - [x] Moderazione anti-spam di base (admin possono bannare utenti).
+- [x] Scrivendo `@admin` (o `@admins`) in un messaggio, il bot menziona tutti gli admin del gruppo.
 - [ ] Comando `/corsi` per link utili ai corsi Laravel.
 
 ## 🚀 Installazione e Sviluppo Locale
