@@ -29,8 +29,7 @@ return RectorConfig::configure()
         deadCode: true,
         codeQuality: true,
         codingStyle: true,
-        typeDeclarations: true,
-        earlyReturn: true,
+        typeDeclarations: true
     )
     ->withSets([
         LaravelSetList::LARAVEL_120,
