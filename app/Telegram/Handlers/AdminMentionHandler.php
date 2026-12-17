@@ -101,8 +101,18 @@ final readonly class AdminMentionHandler
         return Cache::add("admin_mention:{$chatId}:{$userId}", true, $seconds);
     }
 
+    /**
+     * Prefer a plain "@username" mention, the same kind of tag a user would
+     * write, so clients flag it as an unread mention in the chat list
+     * (tg://user links sent by bots may not be); fall back to a tg://user
+     * link for admins without a username.
+     */
     private function buildHtmlMention(User $user): string
     {
+        if ($user->username !== null && $user->username !== '') {
+            return '@'.htmlspecialchars($user->username, ENT_QUOTES | ENT_HTML5);
+        }
+
         $name = htmlspecialchars($user->first_name, ENT_QUOTES | ENT_HTML5);
 
         return "<a href=\"tg://user?id={$user->id}\">{$name}</a>";

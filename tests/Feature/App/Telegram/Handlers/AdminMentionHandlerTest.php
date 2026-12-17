@@ -43,8 +43,8 @@ describe('when a message contains @admin', function (): void {
         /** @var FakeNutgram $bot */
         $bot = resolve(Nutgram::class);
 
-        $mario = BotHelper::makeUser(id: 10, firstName: 'Mario');
-        $luigi = BotHelper::makeUser(id: 20, firstName: 'Luigi');
+        $mario = BotHelper::makeUser(id: 10, firstName: 'Mario', username: 'mario');
+        $luigi = BotHelper::makeUser(id: 20, firstName: 'Luigi', username: 'luigi');
 
         hearAdminMention($bot, $text)
             ->willReceive(result: [adminMember($mario, 'creator'), adminMember($luigi)])
@@ -52,7 +52,7 @@ describe('when a message contains @admin', function (): void {
             ->assertReply('sendMessage', [
                 'chat_id' => 123,
                 'parse_mode' => 'HTML',
-                'text' => '🚨 Segnalazione per gli admin: <a href="tg://user?id=10">Mario</a>, <a href="tg://user?id=20">Luigi</a>',
+                'text' => '🚨 Segnalazione per gli admin: @mario, @luigi',
                 'reply_parameters' => ['message_id' => 321, 'allow_sending_without_reply' => true],
             ], 1);
     })->with([
@@ -95,13 +95,28 @@ describe('when a message contains @admin', function (): void {
 
         hearAdminMention($bot, '@admin')
             ->willReceive(result: [
-                adminMember(BotHelper::makeUser(id: 10, firstName: 'Mario')),
+                adminMember(BotHelper::makeUser(id: 10, firstName: 'Mario', username: 'mario')),
                 adminMember(BotHelper::makeBotUser()),
                 adminMember(BotHelper::makeUser(id: 30, firstName: 'Anonimo'), isAnonymous: true),
             ])
             ->reply()
             ->assertReply('sendMessage', [
-                'text' => '🚨 Segnalazione per gli admin: <a href="tg://user?id=10">Mario</a>',
+                'text' => '🚨 Segnalazione per gli admin: @mario',
+            ], 1);
+    });
+
+    it('falls back to a tg://user link for admins without a username', function (): void {
+        /** @var FakeNutgram $bot */
+        $bot = resolve(Nutgram::class);
+
+        hearAdminMention($bot, '@admin')
+            ->willReceive(result: [
+                adminMember(BotHelper::makeUser(id: 10, firstName: 'Mario', username: 'mario')),
+                adminMember(User::make(id: 20, is_bot: false, first_name: 'Luigi')),
+            ])
+            ->reply()
+            ->assertReply('sendMessage', [
+                'text' => '🚨 Segnalazione per gli admin: @mario, <a href="tg://user?id=20">Luigi</a>',
             ], 1);
     });
 
@@ -110,7 +125,7 @@ describe('when a message contains @admin', function (): void {
         $bot = resolve(Nutgram::class);
 
         hearAdminMention($bot, '@admin')
-            ->willReceive(result: [adminMember(BotHelper::makeUser(id: 10, firstName: 'Tom & <Jerry>'))])
+            ->willReceive(result: [adminMember(User::make(id: 10, is_bot: false, first_name: 'Tom & <Jerry>'))])
             ->reply()
             ->assertReply('sendMessage', [
                 'text' => '🚨 Segnalazione per gli admin: <a href="tg://user?id=10">Tom &amp; &lt;Jerry&gt;</a>',
