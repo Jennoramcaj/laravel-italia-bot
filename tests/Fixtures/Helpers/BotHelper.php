@@ -53,6 +53,7 @@ final readonly class BotHelper
                 'can_promote_members' => true,
                 'can_change_info' => true,
                 'can_invite_users' => true,
+                'can_send_welcome_messages' => true,
             ],
         ];
     }

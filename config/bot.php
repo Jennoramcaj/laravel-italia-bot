@@ -11,4 +11,10 @@ return [
     'captcha' => [
         'enabled' => env('CAPTCHA_ENABLED', true),
     ],
+
+    'admin_mention' => [
+        'enabled' => env('ADMIN_MENTION_ENABLED', true),
+        // Minimum seconds between two notifications triggered by the same user (0 = no limit)
+        'cooldown_seconds' => (int) env('ADMIN_MENTION_COOLDOWN_SECONDS', 60),
+    ],
 ];
